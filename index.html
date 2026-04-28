@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cynthia Hass — Strategic Communications</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050505;
+  --card:#0e0e0e;
+  --accent:#E91E7B;
+  --accent2:#FF6B9D;
+  --glow:rgba(233,30,123,0.12);
+  --text:#f5f0eb;
+  --muted:#8a8580;
+  --subtle:#2a2825;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--subtle);border-radius:3px;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:50%;left:50%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 65%);transform:translate(-50%,-50%);pointer-events:none;}
+.eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent2);margin-bottom:24px;}
+.name{font-size:clamp(56px,11vw,104px);font-weight:300;line-height:0.92;letter-spacing:-0.02em;margin-bottom:8px;}
+.tagline{font-family:'Outfit',sans-serif;font-size:15px;font-weight:300;color:var(--muted);max-width:500px;line-height:1.75;margin:24px auto 56px;}
+
+.pillars{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:60px;}
+.pillar{background:var(--card);border:1px solid var(--subtle);border-radius:14px;padding:22px 26px;width:210px;text-align:left;transition:border-color 0.3s;}
+.pillar:hover{border-color:rgba(233,30,123,0.3);}
+.pillar-icon{font-size:20px;color:var(--accent);display:block;margin-bottom:10px;}
+.pillar-label{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.02em;margin-bottom:6px;}
+.pillar-desc{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:300;color:var(--muted);line-height:1.55;}
+
+.stats{display:flex;gap:36px;flex-wrap:wrap;justify-content:center;padding:28px 0;border-top:1px solid var(--subtle);border-bottom:1px solid var(--subtle);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--accent);line-height:1;}
+.stat-label{font-family:'Outfit',sans-serif;font-size:10px;font-weight:400;color:var(--muted);margin-top:6px;letter-spacing:0.05em;text-transform:uppercase;}
+
+.section{padding:80px 24px;max-width:800px;margin:0 auto;}
+.section-tag{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;}
+.section-title{font-size:clamp(30px,5vw,44px);font-weight:300;margin-top:8px;line-height:1.1;}
+.section-bar{width:44px;height:2px;background:var(--accent);margin-top:16px;border-radius:1px;}
+
+.card{background:var(--card);border:1px solid var(--subtle);border-radius:16px;padding:30px;margin-top:20px;transition:all 0.35s;}
+.card:hover{border-color:rgba(233,30,123,0.28);background:#121110;}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;color:var(--text);}
+.card-role{font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--accent2);margin-top:4px;letter-spacing:0.02em;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;}
+.tag{font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:0.04em;background:var(--glow);color:var(--accent2);border:1px solid rgba(233,30,123,0.18);border-radius:20px;padding:4px 13px;}
+.points{list-style:none;margin-top:4px;}
+.points li{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7;padding-left:16px;position:relative;margin-bottom:3px;}
+.points li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0.55;}
+
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px;}
+.edu-card{background:var(--card);border:1px solid var(--subtle);border-radius:14px;padding:22px;}
+.edu-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
+.edu-sub{font-family:'Outfit',sans-serif;font-size:12px;color:var(--accent2);margin-top:4px;}
+.edu-detail{font-family:'Outfit',sans-serif;font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.partners{text-align:center;padding:32px 0;border-top:1px solid var(--subtle);margin-top:40px;}
+.partners-label{font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.partners-list{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:300;color:var(--muted);line-height:2.1;}
+
+footer{text-align:center;padding:40px 24px;border-top:1px solid var(--subtle);}
+footer p{font-family:'Outfit',sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:0.07em;}
+footer p+p{margin-top:6px;color:var(--subtle);font-size:11px;}
+
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0.35;}
+.scroll-hint span{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;}
+.scroll-line{width:1px;height:26px;background:linear-gradient(to bottom,var(--muted),transparent);}
+
+.fade{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="eyebrow fade">Strategic Communications Portfolio</p>
+  <h1 class="name fade" style="transition-delay:0.1s">Cynthia</h1>
+  <p class="tagline fade" style="transition-delay:0.2s">
+    15 years building communications strategy, global partnerships,
+    and market presence — from the White House to Web3.
+    Oxford MBA · $27M+ raised · APAC Fellow.
+  </p>
+
+  <div class="pillars fade" style="transition-delay:0.3s">
+    <div class="pillar">
+      <span class="pillar-icon">◈</span>
+      <div class="pillar-label">Communications</div>
+      <div class="pillar-desc">360° strategy, content systems, media relations, community building</div>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">◆</span>
+      <div class="pillar-label">Business Development</div>
+      <div class="pillar-desc">Partnerships, fundraising, stakeholder management, $27M+ raised</div>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">◇</span>
+      <div class="pillar-label">Entering US Markets</div>
+      <div class="pillar-desc">International expansion, cross-cultural positioning, global campaigns</div>
+    </div>
+  </div>
+
+  <div class="stats fade" style="transition-delay:0.4s">
+    <div style="text-align:center"><div class="stat-num">$27M+</div><div class="stat-label">Raised & Managed</div></div>
+    <div style="text-align:center"><div class="stat-num">600K+</div><div class="stat-label">Girls Reached</div></div>
+    <div style="text-align:center"><div class="stat-num">7M+</div><div class="stat-label">Community Members</div></div>
+    <div style="text-align:center"><div class="stat-num">40+</div><div class="stat-label">Countries</div></div>
+    <div style="text-align:center"><div class="stat-num">15</div><div class="stat-label">Years Experience</div></div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<section class="section">
+  <p class="section-tag fade">Section 01</p>
+  <h2 class="section-title fade">Tech, AI & Innovation</h2>
+  <div class="section-bar fade"></div>
+
+  <div class="card fade">
+    <div class="card-name">Sightful</div>
+    <div class="card-role">Head of Communications</div>
+    <div class="tags"><span class="tag">AI/AR</span><span class="tag">Startup</span><span class="tag">Comms Strategy</span></div>
+    <ul class="points">
+      <li>Built communications infrastructure from zero for AI/AR startup</li>
+      <li>Developed messaging, press strategy, and product launch campaigns</li>
+      <li>Led creator and influencer strategy across APAC — China, Japan, Korea — managing creators with 1M–12M+ followings, driving viral international coverage</li>
+      <li>Managed cross-functional storytelling across product and engineering teams</li>
+    </ul>
+  </div>
+
+  <div class="card fade">
+    <div class="card-name">Movi Collective</div>
+    <div class="card-role">Communications & Community Lead</div>
+    <div class="tags"><span class="tag">Professional Community</span><span class="tag">Content Strategy</span><span class="tag">Events</span></div>
+    <ul class="points">
+      <li>Built communications strategy from zero across LinkedIn, newsletters, email, Slack, and events for 400+ member community across 3 timezones</li>
+      <li>Grew LinkedIn from 600 to 5,000+ engaged members; 7–11% social engagement (vs. 1–3% industry avg)</li>
+      <li>Built HubSpot email program from scratch; achieved 40% open rates (vs. ~25% industry avg)</li>
+      <li>Produce member spotlights, event series (Mosaic Dinners, Salon Dinners, Thursday Buzz), and weekly editorial</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-tag fade">Section 02</p>
+  <h2 class="section-title fade">Government, Policy & Global Impact</h2>
+  <div class="section-bar fade"></div>
+
+  <div class="card fade">
+    <div class="card-name">U.S. Department of State</div>
+    <div class="card-role">Media Relations — APAC & International Press · New York, NY (UN Building)</div>
+    <div class="tags"><span class="tag">Government</span><span class="tag">APAC</span><span class="tag">Media Relations</span></div>
+    <ul class="points">
+      <li>Responsible for all APAC press; managed 500+ APAC press contacts including Japan Ambassador's head of state delegation and Chinese national news agencies</li>
+      <li>Managed press relations for 1,400+ international journalists across 40+ nations</li>
+      <li>Executed 40+ high-profile events securing 20+ feature articles in international press across Asia, Europe, and the Middle East</li>
+      <li>Led media coordination for GirlsTech initiative (MENA: Afghanistan, Iraq, Lebanon)</li>
+    </ul>
+  </div>
+
+  <div class="card fade">
+    <div class="card-name">Alexandria Ocasio-Cortez Campaign</div>
+    <div class="card-role">Communications</div>
+    <div class="tags"><span class="tag">Political Comms</span><span class="tag">Grassroots</span><span class="tag">Historic Win</span></div>
+    <ul class="points">
+      <li>Led press coverage across international reporters including French press</li>
+      <li>Coordinated grassroots events to mobilize voters and volunteers across the district</li>
+      <li>Developed communications to articulate campaign platform and respond to media inquiries</li>
+    </ul>
+  </div>
+
+  <div class="card fade">
+    <div class="card-name">Care.com</div>
+    <div class="card-role">Strategic Partnerships & Social Responsibility Manager</div>
+    <div class="tags"><span class="tag">Tech Platform</span><span class="tag">Partnerships</span><span class="tag">Fundraising</span></div>
+    <ul class="points">
+      <li>Grew portfolio of funders to $200K+ USD including Rockefeller, Bloomberg Philanthropies, AARP, Ford Foundation, Etsy, and Amazon</li>
+      <li>Supervised remote staff of 100+ and implemented Germany-based refugee program in Berlin</li>
+      <li>Launched Care.com's advocacy entity; developed policy and communications with White House liaison</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-tag fade">Section 03</p>
+  <h2 class="section-title fade">Partnerships, Web3 & Global Reach</h2>
+  <div class="section-bar fade"></div>
+
+  <div class="card fade">
+    <div class="card-name">World of Women</div>
+    <div class="card-role">Director of Foundation & Partnerships</div>
+    <div class="tags"><span class="tag">Web3</span><span class="tag">Foundation</span><span class="tag">$25M Budget</span><span class="tag">Global</span></div>
+    <ul class="points">
+      <li>Directed $25M budget in community investments and charitable giving across London and Paris operations</li>
+      <li>Secured partnerships with Samsung, Bloomberg, Christie's, and Ledger (Paris)</li>
+      <li>Liaised with Asian chapter in Singapore for foundation events, collaborations, and conferences including Token2049</li>
+      <li>Oversaw communications and brand strategy for 7M+ community members across US, EU, MENA, and APAC</li>
+    </ul>
+  </div>
+
+  <div class="card fade">
+    <div class="card-name">GimmeMo Foundation & Production Co.</div>
+    <div class="card-role">Chief Operating Officer</div>
+    <div class="tags"><span class="tag">UN Partnerships</span><span class="tag">Youth Programs</span><span class="tag">24+ Countries</span></div>
+    <ul class="points">
+      <li>Produced youth programs across 24+ countries in education, health, and gender equity</li>
+      <li>Managed partnerships with the United Nations, Dell, Microsoft, and MTV</li>
+      <li>Created and directed 10 talk show episodes on global youth issues</li>
+      <li>Managed international media campaigns and content strategy across 1M+ following platform</li>
+    </ul>
+  </div>
+
+  <div class="card fade">
+    <div class="card-name">NCWIT / White House Partnership</div>
+    <div class="card-role">Program Manager</div>
+    <div class="tags"><span class="tag">White House</span><span class="tag">STEM</span><span class="tag">600K Girls</span></div>
+    <ul class="points">
+      <li>Reached 600,000 girls through national STEM initiative in partnership with the White House</li>
+      <li>Secured $500K from Intel and $1M+ in total funding</li>
+      <li>Managed Dell Ventures partnership including South Africa program and Singapore expansion</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-tag fade">Background</p>
+  <h2 class="section-title fade">Education & Credentials</h2>
+  <div class="section-bar fade"></div>
+
+  <div class="edu-grid fade">
+    <div class="edu-card">
+      <div class="edu-title">MBA — Saïd Business School</div>
+      <div class="edu-sub">University of Oxford</div>
+      <div class="edu-detail">Strategy, Innovation & Global Leadership · 2019–2020</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-title">B.A. International Relations</div>
+      <div class="edu-sub">Boston University</div>
+      <div class="edu-detail">Politics, Communications & Global Affairs · 2011–2015</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-title">APAC Fellow</div>
+      <div class="edu-sub">White House Fellowship</div>
+      <div class="edu-detail">U.S. Congress & White House engagement on APAC policy · 2015</div>
+    </div>
+  </div>
+
+  <div class="partners fade">
+    <div class="partners-label">Partnership Portfolio</div>
+    <div class="partners-list">Samsung · Intel · Google · Dell · Microsoft · Bloomberg · Christie's · MTV · Walmart · Rockefeller · Etsy · YouTube · Ledger · UN</div>
+  </div>
+</section>
+
+<footer>
+  <p>Cynthia Hass · Strategic Communications · Oxford MBA · APAC Fellow</p>
+  <p>Based across US, UK & European markets</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold: 0.12});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
